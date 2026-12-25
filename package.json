@@ -1,0 +1,260 @@
+{
+  "name": "grouped-explorer",
+  "displayName": "Grouped Explorer",
+  "description": "Explorer view grouped into dot files, folders and files, sorted by size, name or date.",
+  "version": "0.1.0",
+  "publisher": "ant-apps",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ant-apps/vs-code-folders"
+  },
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "groupedExplorerContainer",
+          "title": "Grouped Explorer",
+          "icon": "media/grouped-explorer.svg"
+        }
+      ]
+    },
+    "views": {
+      "groupedExplorerContainer": [
+        {
+          "id": "groupedExplorer",
+          "name": "Workspace"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "groupedExplorer",
+        "contents": "No folder is open.\n[Open Folder](command:vscode.openFolder)",
+        "when": "workspaceFolderCount == 0"
+      }
+    ],
+    "commands": [
+      {
+        "command": "groupedExplorer.refresh",
+        "title": "Refresh",
+        "category": "Grouped Explorer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "groupedExplorer.selectSort",
+        "title": "Sort By...",
+        "category": "Grouped Explorer",
+        "icon": "$(list-ordered)"
+      },
+      {
+        "command": "groupedExplorer.toggleDirection",
+        "title": "Toggle Sort Direction",
+        "category": "Grouped Explorer"
+      },
+      {
+        "command": "groupedExplorer.toggleSizes",
+        "title": "Toggle Sizes",
+        "category": "Grouped Explorer"
+      },
+      {
+        "command": "groupedExplorer.toggleDotFiles",
+        "title": "Toggle Dot Files",
+        "category": "Grouped Explorer"
+      },
+      {
+        "command": "groupedExplorer.toggleEmptyGroups",
+        "title": "Toggle Empty Groups",
+        "category": "Grouped Explorer"
+      },
+      {
+        "command": "groupedExplorer.revealInNativeExplorer",
+        "title": "Reveal in Explorer",
+        "category": "Grouped Explorer"
+      },
+      {
+        "command": "groupedExplorer.openFile",
+        "title": "Open File",
+        "category": "Grouped Explorer"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "groupedExplorer.selectSort",
+          "when": "view == groupedExplorer",
+          "group": "navigation@1"
+        },
+        {
+          "command": "groupedExplorer.refresh",
+          "when": "view == groupedExplorer",
+          "group": "navigation@2"
+        },
+        {
+          "command": "groupedExplorer.toggleDirection",
+          "when": "view == groupedExplorer",
+          "group": "1_view@1"
+        },
+        {
+          "command": "groupedExplorer.toggleDotFiles",
+          "when": "view == groupedExplorer",
+          "group": "1_view@2"
+        },
+        {
+          "command": "groupedExplorer.toggleEmptyGroups",
+          "when": "view == groupedExplorer",
+          "group": "1_view@3"
+        },
+        {
+          "command": "groupedExplorer.toggleSizes",
+          "when": "view == groupedExplorer",
+          "group": "1_view@4"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "groupedExplorer.revealInNativeExplorer",
+          "when": "view == groupedExplorer && viewItem == file"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "groupedExplorer.revealInNativeExplorer",
+          "when": "false"
+        },
+        {
+          "command": "groupedExplorer.openFile",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Grouped Explorer",
+      "properties": {
+        "groupedExplorer.sortBy": {
+          "type": "string",
+          "enum": [
+            "size",
+            "name",
+            "modified"
+          ],
+          "default": "name",
+          "description": "Sort key inside each group."
+        },
+        "groupedExplorer.sortDirection": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "asc",
+          "description": "Sort direction."
+        },
+        "groupedExplorer.showEmptyGroups": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show groups without entries."
+        },
+        "groupedExplorer.showDotFiles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Dot Files group."
+        },
+        "groupedExplorer.showSizes": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show sizes next to entries."
+        },
+        "groupedExplorer.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Refresh when files change."
+        },
+        "groupedExplorer.sizeMode": {
+          "type": "string",
+          "enum": [
+            "recursive",
+            "metadata"
+          ],
+          "default": "recursive",
+          "scope": "resource",
+          "description": "recursive: total logical size of folder contents. metadata: the entry's own size, like ls -ld."
+        },
+        "groupedExplorer.viewExclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "description": "Workspace-relative globs hidden from the view."
+        },
+        "groupedExplorer.sizeExclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/.git",
+            "**/node_modules",
+            "**/.venv",
+            "**/__pycache__",
+            "**/dist",
+            "**/build",
+            "**/.next",
+            "**/.pytest_cache"
+          ],
+          "scope": "resource",
+          "description": "Workspace-relative globs left out of folder totals."
+        },
+        "groupedExplorer.scanMaxEntries": {
+          "type": "integer",
+          "default": 100000,
+          "minimum": 1,
+          "scope": "resource",
+          "description": "Maximum entries visited per folder size scan."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -watch -p tsconfig.json",
+    "lint": "eslint src test",
+    "test": "rm -rf out-test && tsc -p tsconfig.test.json && node --test \"out-test/test/unit/*.test.js\"",
+    "test:integration": "rm -rf out out-test && tsc -p tsconfig.json && tsc -p tsconfig.test.json && node out-test/test/integration/run.js",
+    "vscode:prepublish": "rm -rf out && tsc -p tsconfig.json",
+    "package": "vsce package"
+  },
+  "dependencies": {
+    "minimatch": "^11.0.23"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.150.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "eslint": "^10.17.0",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8.77.0"
+  }
+}
